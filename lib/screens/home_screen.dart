@@ -18,9 +18,9 @@ class HomeScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFFFF176), // Amarillo vibrante
-              Color(0xFF8BC34A), // Verde medio
-              Color(0xFF2E7D32), // Verde oscuro profundo
+              Color.fromARGB(255, 191, 152, 201), // Amarillo vibrante
+              Color.fromARGB(255, 178, 70, 182), // Verde medio
+              Color.fromARGB(255, 110, 39, 112), // Verde oscuro profundo
             ],
           ),
         ),
@@ -46,21 +46,21 @@ class HomeScreen extends StatelessWidget {
 
                 // 2. Títulos Principales
                 Text(
-                  "UNIDAD EDUCATIVA BRASIL",
+                  "TU VOZ AMIGA",
                   textAlign: TextAlign.center,
                   style: GoogleFonts.montserrat(
-                    fontSize: 22,
+                    fontSize: 30,
                     color: Colors.white,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.5,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: 10),
                 Text(
-                  "Radio Online Brasil",
+                  "Radio Online Bolivia",
                   textAlign: TextAlign.center,
                   style: GoogleFonts.poppins(
-                    fontSize: 36,
+                    fontSize: 30,
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
                   ),
@@ -75,8 +75,8 @@ class HomeScreen extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.15),
-                        blurRadius: 20,
+                        color: Colors.black.withValues(alpha: 0.15),
+                        blurRadius: 30,
                         spreadRadius: 1,
                         offset: const Offset(0, 10),
                       ),
@@ -93,10 +93,10 @@ class HomeScreen extends StatelessWidget {
 
                 // 4. Slogan
                 Text(
-                  "“Educando y Comunicando”",
+                  "“Colaborando y Previniendo”",
                   style: GoogleFonts.roboto(
                     fontSize: 19,
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     fontStyle: FontStyle.italic,
                     fontWeight: FontWeight.w400,
                   ),
@@ -111,7 +111,7 @@ class HomeScreen extends StatelessWidget {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      foregroundColor: const Color(0xFF2E7D32),
+                      foregroundColor: const Color.fromARGB(255, 96, 46, 125),
                       elevation: 10,
                       shadowColor: Colors.black45,
                       shape: RoundedRectangleBorder(

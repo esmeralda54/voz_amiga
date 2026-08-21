@@ -3,7 +3,6 @@ import 'admin_screen.dart';
 import 'package:radio_educativa/services/admin_service.dart';
 import '../services/session_service.dart';
 
-//inicio de sesion del administrador
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -16,45 +15,50 @@ class _LoginScreenState extends State<LoginScreen> {
   final usuarioController = TextEditingController();
   final passwordController = TextEditingController();
 
-  void iniciarSesion() {
+Future<void> iniciarSesion() async {
 
-  bool encontrado = false;
+  if (usuarioController.text.isEmpty ||
+      passwordController.text.isEmpty) {
 
-  for (var admin in AdminService.administradores) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Complete todos los campos"),
+      ),
+    );
 
-    if (admin.usuario ==
-            usuarioController.text &&
-        admin.password ==
-            passwordController.text) {
-              SessionService.usuarioActual=admin.usuario;
-
-      encontrado = true;
-      break;
-    }
+    return;
   }
+
+  bool encontrado = await AdminService.iniciarSesion(
+    usuarioController.text.trim(),
+    passwordController.text.trim(),
+  );
+
+  if (!mounted) return;
 
   if (encontrado) {
 
-    Navigator.push(
+    SessionService.usuarioActual =
+        usuarioController.text.trim();
+
+    Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) =>
-            const AdminScreen(),
+        builder: (_) => const AdminScreen(),
       ),
     );
 
   } else {
 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text(
-          "Usuario o contraseña incorrectos",
-        ),
+        content: Text("Usuario o contraseña incorrectos"),
       ),
     );
+
   }
 }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -96,9 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       size: 90,
                       color: Color(0xFF2E7D32),
                     ),
-
                     const SizedBox(height: 15),
-
                     const Text(
                       "Administrador",
                       style: TextStyle(
@@ -107,23 +109,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: Color(0xFF2E7D32),
                       ),
                     ),
-
                     const SizedBox(height: 30),
-
                     TextField(
                       controller: usuarioController,
                       decoration: InputDecoration(
                         labelText: "Usuario",
                         prefixIcon: const Icon(Icons.person),
                         border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(15),
+                          borderRadius: BorderRadius.circular(15),
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 20),
-
                     TextField(
                       controller: passwordController,
                       obscureText: true,
@@ -131,28 +128,20 @@ class _LoginScreenState extends State<LoginScreen> {
                         labelText: "Contraseña",
                         prefixIcon: const Icon(Icons.lock),
                         border: OutlineInputBorder(
-                          borderRadius:
-                              BorderRadius.circular(15),
+                          borderRadius: BorderRadius.circular(15),
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 30),
-
                     SizedBox(
                       width: double.infinity,
                       height: 55,
                       child: ElevatedButton(
                         onPressed: iniciarSesion,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              const Color(0xFF2E7D32),
-                          shape:
-                              RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(
-                              15,
-                            ),
+                          backgroundColor: const Color(0xFF2E7D32),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15),
                           ),
                         ),
                         child: const Text(
@@ -165,9 +154,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
                     TextButton(
                       onPressed: () {
                         Navigator.pop(context);

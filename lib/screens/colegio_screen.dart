@@ -39,12 +39,12 @@ class ColegioScreen extends StatelessWidget {
             child: Column(
               children: [
                 CircleAvatar(
-                  radius: 70,
+                  radius: 100,
                   backgroundColor: Colors.white,
-                  backgroundImage: const AssetImage("assets/img/logo.png"),
+                  backgroundImage: const AssetImage("assets/img/logo_ue.jpg"),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 15),
 
                 Text(
                   "UNIDAD EDUCATIVA BRASIL",
@@ -56,29 +56,29 @@ class ColegioScreen extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 30),
+                const SizedBox(height: 15),
 
                 _tarjeta(
-                  titulo: "Historia",
+                  titulo: "Historia de la Unidad educativa Brasil-Tarde",
                   contenido:
-                      "Aquí podrás escribir la historia de la Unidad Educativa Brasil.",
+                      " la historia de la Unidad Educativa Brasil.",
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 15),
 
                 _tarjeta(
                   titulo: "Misión",
-                  contenido: "Escribe aquí la misión de la institución.",
+                  contenido: " la misión de la institución.",
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 15),
 
                 _tarjeta(
                   titulo: "Visión",
-                  contenido: "Escribe aquí la visión de la institución.",
+                  contenido: "la visión de la institución.",
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 15),
 
                 _tarjeta(
                   titulo: "Valores",
@@ -86,7 +86,7 @@ class ColegioScreen extends StatelessWidget {
                       "Responsabilidad, respeto, solidaridad, honestidad y compromiso.",
                 ),
 
-                const SizedBox(height: 30),
+                const SizedBox(height: 20),
 
                 SizedBox(
                   width: double.infinity,

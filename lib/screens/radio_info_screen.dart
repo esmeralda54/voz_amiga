@@ -17,7 +17,7 @@ class RadioInfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Radio Educativa Brasil"),
+        title: const Text("Radio VIO-Bolvia "),
         centerTitle: true,
         backgroundColor: const Color(0xFF2E7D32),
       ),
@@ -30,9 +30,9 @@ class RadioInfoScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFFFF176),
-              Color(0xFF8BC34A),
-              Color(0xFF2E7D32),
+              Color.fromARGB(255, 191, 152, 201), 
+              Color.fromARGB(255, 178, 70, 182),
+              Color.fromARGB(255, 110, 39, 112),
             ],
           ),
         ),
@@ -67,15 +67,15 @@ class RadioInfoScreen extends StatelessWidget {
                 const SizedBox(height: 30),
 
                 _tarjeta(
-                  "Historia",
-                  "La radio online Brasil-tarde fue fundada el 20 de noviembre 2025",
+                  "Misión",
+                  "Consolidar una plataforma de comunicación digital de referencia Brasilista, pionera en el uso de nuevos formatos sonoros y tecnologías emergentes, que conecte la voz de nuestros estudiantes con un espacio inclusivo, dinámico, participativo que impulse el liderazgo, la libertad de expresión y el pensamiento crítico, transformándolos en creadores de contenido conscientes, responsables, sirviendo como puente de integración entre las distintas áreas de conocimiento y con impacto positivo en su entorno.",
                 ),
 
                 const SizedBox(height: 15),
 
                 _tarjeta(
-                  "Objetivo",
-                  "Promover la educación, la cultura y la comunicación mediante programas radiales dirigidos a la comunidad educativa.",
+                  "Visión",
+                  "Democratizar la voz de los estudiantes y enriquecer su formación integral mediante la investigación, producción y difusión diaria de contenidos sonoros digitales, promoviendo el pensamiento crítico, la creatividad, las competencias tecnológicas y la integración de toda la comunidad educativa Brasilista, con disciplina, respeto, honetidad solidaridad y tolerancia basada en comunicacion interactiva.",
                 ),
 
                 const SizedBox(height: 20),

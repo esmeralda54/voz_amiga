@@ -1,11 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
-import 'package:radio_educativa/screens/add_admin_screen.dart';
-import 'package:radio_educativa/services/admin_service.dart';
+import 'package:http/http.dart' as http;
+import '../config/api.dart';
 import 'add_admin_screen.dart';
 import 'edit_admin_screen.dart';
-import 'package:radio_educativa/services/session_service.dart';
-
-//parte de la lista de administradores 
 
 class AdminListScreen extends StatefulWidget {
   const AdminListScreen({super.key});
@@ -15,85 +14,271 @@ class AdminListScreen extends StatefulWidget {
 }
 
 class _AdminListScreenState extends State<AdminListScreen> {
-  void eliminarAdmin(int index) {
-    if (AdminService.administradores[index].usuario == "admin") {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("No se puede eliminar el administrador principal"),
-        ),
+  List administradores = [];
+
+  bool cargando = true;
+
+  @override
+  void initState() {
+    super.initState();
+    cargarAdministradores();
+  }
+
+  Future<void> cargarAdministradores() async {
+    try {
+      final respuesta = await http.get(
+        Uri.parse("${Api.baseUrl}/administradores/listar.php"),
       );
 
-      return;
-    }
+      final datos = jsonDecode(respuesta.body);
 
-    setState(() {
-      AdminService.administradores.removeAt(index);
-    });
+      if (datos["success"]) {
+        setState(() {
+          administradores = datos["administradores"];
+
+          cargando = false;
+        });
+      }
+    } catch (e) {
+      setState(() {
+        cargando = false;
+      });
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Error: $e")));
+    }
+  }
+
+  Future<void> eliminarAdministrador(String id) async {
+    final respuesta = await http.post(
+      Uri.parse("${Api.baseUrl}/administradores/eliminar.php"),
+      body: {"id": id},
+    );
+
+    final datos = jsonDecode(respuesta.body);
+
+    if (datos["success"]) {
+      cargarAdministradores();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Administradores")),
+      backgroundColor: const Color(0xFFF5F5F5),
 
-      body: ListView.builder(
-        itemCount: AdminService.administradores.length,
-
-        itemBuilder: (context, index) {
-          final admin = AdminService.administradores[index];
-
-          return Card(
-            margin: const EdgeInsets.all(10),
-
-            child: ListTile(
-              leading: const CircleAvatar(child: Icon(Icons.person)),
-
-              title: Text(admin.usuario),
-
-              subtitle: const Text("Administrador"),
-
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (SessionService.usuarioActual == "admin" ||
-                      SessionService.usuarioActual == admin.usuario)
-                    IconButton(
-                      icon: const Icon(Icons.edit, color: Colors.blue),
-                      onPressed: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => EditAdminScreen(admin: admin),
-                          ),
-                        );
-
-                        setState(() {});
-                      },
-                    ),
-
-                  if (SessionService.usuarioActual == "admin")
-                    IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red),
-                      onPressed: () {
-                        eliminarAdmin(index);
-                      },
-                    ),
-                ],
-              ),
-            ),
-          );
-        },
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF2E7D32),
+        centerTitle: true,
+        title: const Text(
+          "Administradores",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
       ),
-      floatingActionButton: FloatingActionButton(
-        child: const Icon(Icons.add),
-        onPressed: () async {
-          await Navigator.push(
+
+      body: cargando
+          ? const Center(child: CircularProgressIndicator())
+          : administradores.isEmpty
+          ? const Center(child: Text("No existen administradores"))
+          : ListView.builder(
+              padding: const EdgeInsets.all(10),
+
+              itemCount: administradores.length,
+
+              itemBuilder: (context, index) {
+                final admin = administradores[index];
+
+                return Card(
+                  elevation: 5,
+
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+
+                  margin: const EdgeInsets.symmetric(vertical: 8),
+
+                  child: Padding(
+                    padding: const EdgeInsets.all(15),
+
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                      children: [
+                        CircleAvatar(
+                          radius: 28,
+
+                          backgroundColor: const Color(0xFF2E7D32),
+
+                          child: Text(
+                            admin["usuario"][0].toUpperCase(),
+
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(width: 15),
+
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+
+                            children: [
+                              Text(
+                                "${admin["nombre"]} ${admin["apellidoPaterno"]}",
+
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                ),
+                              ),
+
+                              const SizedBox(height: 5),
+
+                              Text(admin["cargo"]),
+
+                              const SizedBox(height: 5),
+
+                              Text(admin["correo"]),
+
+                              const SizedBox(height: 10),
+
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 5,
+                                ),
+
+                                decoration: BoxDecoration(
+                                  color: admin["estado"]
+                                      ? Colors.green
+                                      : Colors.red,
+
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+
+                                child: Text(
+                                  admin["estado"] ? "Activo" : "Inactivo",
+
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(width: 10),
+
+                        Column(
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.edit, color: Colors.blue),
+
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+
+                                  MaterialPageRoute(
+                                    builder: (_) => EditAdminScreen(
+                                      id: admin["id"].toString(),
+
+                                      nombre: admin["nombre"],
+
+                                      segundoNombre: admin["segundoNombre"],
+
+                                      apellidoPaterno: admin["apellidoPaterno"],
+
+                                      apellidoMaterno: admin["apellidoMaterno"],
+
+                                      ci: admin["ci"],
+
+                                      telefono: admin["telefono"],
+
+                                      correo: admin["correo"],
+
+                                      cargo: admin["cargo"],
+
+                                      usuario: admin["usuario"],
+
+                                      password: admin["password"],
+
+                                      estado: admin["estado"],
+                                    ),
+                                  ),
+                                ).then((_) {
+                                  cargarAdministradores();
+                                });
+                              },
+                            ),
+                            const SizedBox(height: 10),
+
+                            IconButton(
+                              icon: const Icon(Icons.delete, color: Colors.red),
+                              onPressed: () async {
+                                bool eliminar =
+                                    await showDialog(
+                                      context: context,
+                                      builder: (_) => AlertDialog(
+                                        title: const Text("Eliminar"),
+                                        content: const Text(
+                                          "¿Desea eliminar este administrador?",
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.pop(context, false);
+                                            },
+                                            child: const Text("Cancelar"),
+                                          ),
+
+                                          ElevatedButton(
+                                            onPressed: () {
+                                              Navigator.pop(context, true);
+                                            },
+                                            child: const Text("Eliminar"),
+                                          ),
+                                        ],
+                                      ),
+                                    ) ??
+                                    false;
+
+                                if (eliminar) {
+                                  eliminarAdministrador(admin["id"].toString());
+                                }
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: const Color(0xFF2E7D32),
+
+        icon: const Icon(Icons.person_add, color: Colors.white),
+
+        label: const Text("Agregar", style: TextStyle(color: Colors.white)),
+
+        onPressed: () {
+          Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => const AddAdminScreen()),
-          );
+          ).then((_) {
+            cargarAdministradores();
+          });
         },
       ),
     );
-    setState(() {});
   }
 }

@@ -10,7 +10,7 @@ class InfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Información"),
+        title: const Text(""),
         centerTitle: true,
         backgroundColor: const Color(0xFF2E7D32),
       ),
@@ -23,11 +23,7 @@ class InfoScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFFFF176),
-              Color(0xFF8BC34A),
-              Color(0xFF2E7D32),
-            ],
+            colors: [Color(0xFFFFF176), Color(0xFF8BC34A), Color(0xFF2E7D32)],
           ),
         ),
 
@@ -37,13 +33,12 @@ class InfoScreen extends StatelessWidget {
 
             child: Column(
               children: [
-
                 const SizedBox(height: 10),
 
                 Text(
                   "Conoce Más",
                   style: GoogleFonts.poppins(
-                    fontSize: 30,
+                    fontSize: 40,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
@@ -55,8 +50,8 @@ class InfoScreen extends StatelessWidget {
                   "Selecciona una opción",
                   textAlign: TextAlign.center,
                   style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    color: Colors.white70,
+                    fontSize: 20,
+                    color: const Color.fromARGB(179, 0, 0, 0),
                   ),
                 ),
 
@@ -67,9 +62,7 @@ class InfoScreen extends StatelessWidget {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (_) => const ColegioScreen(),
-                      ),
+                      MaterialPageRoute(builder: (_) => const ColegioScreen()),
                     );
                   },
 
@@ -91,18 +84,17 @@ class InfoScreen extends StatelessWidget {
 
                     child: Row(
                       children: [
-
                         Container(
-                          height: 70,
-                          width: 70,
+                          height: 90,
+                          width: 90,
                           decoration: BoxDecoration(
                             color: Colors.green.shade100,
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(5),
                           ),
-                          child: const Icon(
-                            Icons.school,
-                            color: Colors.green,
-                            size: 40,
+                          child: Image.asset(
+                            'assets/img/logo_ue.jpg',
+                            fit:
+                                BoxFit.cover, // Llena el círculo sin distorsión
                           ),
                         ),
 
@@ -110,11 +102,9 @@ class InfoScreen extends StatelessWidget {
 
                         const Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
 
                             children: [
-
                               Text(
                                 "Unidad Educativa Brasil",
                                 style: TextStyle(
@@ -125,9 +115,7 @@ class InfoScreen extends StatelessWidget {
 
                               SizedBox(height: 5),
 
-                              Text(
-                                "Historia, misión, visión y más.",
-                              ),
+                              Text("Historia, misión, visión y más."),
                             ],
                           ),
                         ),
@@ -149,8 +137,7 @@ class InfoScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) =>
-                            const RadioInfoScreen(),
+                        builder: (_) => const RadioInfoScreen(),
                       ),
                     );
                   },
@@ -173,43 +160,37 @@ class InfoScreen extends StatelessWidget {
 
                     child: Row(
                       children: [
-
                         Container(
-                          height: 70,
-                          width: 70,
+                          height: 90,
+                          width: 90,
                           decoration: BoxDecoration(
-                            color: Colors.yellow.shade200,
+                            color: const Color.fromARGB(255, 255, 255, 255),
                             borderRadius: BorderRadius.circular(18),
                           ),
-                          child: const Icon(
-                            Icons.radio,
-                            color: Colors.green,
-                            size: 40,
-                          ),
+                          child: Image.asset(
+                      'assets/img/logo.png',
+                      fit: BoxFit.cover, // Llena el círculo sin distorsión
+                    ),
                         ),
 
                         const SizedBox(width: 20),
 
                         const Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
 
                             children: [
-
                               Text(
-                                "Radio Educativa Brasil",
+                                "Radio Online Brasil",
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
 
-                              SizedBox(height: 5),
+                              SizedBox(height: 10),
 
-                              Text(
-                                "Conoce nuestra radio educativa.",
-                              ),
+                              Text("Conoce nuestra radio educativa."),
                             ],
                           ),
                         ),

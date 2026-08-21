@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'upload_audio_screen.dart';
 import 'audio_list_screen.dart';
 import 'admin_list_screen.dart';
-import 'add_admin_screen.dart';
-import 'audio_list_screen.dart';
+//import 'add_admin_screen.dart';
+//import 'audio_list_screen.dart';
 //panel administrador primera parte donde se ven las funcionalidades
 
 class AdminScreen extends StatelessWidget {
@@ -20,7 +20,7 @@ class AdminScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFF176), Color(0xFF8BC34A), Color(0xFF2E7D32)],
+            colors: [Color.fromARGB(255, 191, 152, 201), Color.fromARGB(255, 178, 70, 182), Color.fromARGB(255, 110, 39, 112)],
           ),
         ),
 
