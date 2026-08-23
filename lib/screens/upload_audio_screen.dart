@@ -90,7 +90,7 @@ class _UploadAudioScreenState extends State<UploadAudioScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFF176), Color(0xFF8BC34A), Color(0xFF2E7D32)],
+            colors: [Color.fromARGB(255, 191, 152, 201), Color.fromARGB(255, 178, 70, 182), Color.fromARGB(255, 110, 39, 112)],
           ),
         ),
 
@@ -174,7 +174,7 @@ class _UploadAudioScreenState extends State<UploadAudioScreen> {
                           icon: const Icon(Icons.audio_file),
                           label: const Text("Seleccionar Audio"),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
+                            backgroundColor: Color.fromARGB(255, 125, 46, 125),
                             foregroundColor: Colors.white,
                           ),
                         ),

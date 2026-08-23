@@ -69,7 +69,7 @@ class _AdminListScreenState extends State<AdminListScreen> {
       backgroundColor: const Color(0xFFF5F5F5),
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: Color.fromARGB(255, 125, 46, 125),
         centerTitle: true,
         title: const Text(
           "Administradores",
@@ -108,7 +108,7 @@ class _AdminListScreenState extends State<AdminListScreen> {
                         CircleAvatar(
                           radius: 28,
 
-                          backgroundColor: const Color(0xFF2E7D32),
+                          backgroundColor: Color.fromARGB(255, 125, 46, 125),
 
                           child: Text(
                             admin["usuario"][0].toUpperCase(),

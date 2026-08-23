@@ -159,9 +159,9 @@ class _EditAdminScreenState extends State<EditAdminScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFFFF176),
-              Color(0xFF8BC34A),
-              Color(0xFF2E7D32),
+              Color.fromARGB(255, 191, 152, 201), // Amarillo vibrante
+              Color.fromARGB(255, 178, 70, 182), // Verde medio
+              Color.fromARGB(255, 110, 39, 112),
             ],
           ),
         ),
@@ -186,7 +186,7 @@ class _EditAdminScreenState extends State<EditAdminScreen> {
                     const Icon(
                       Icons.edit_note,
                       size: 90,
-                      color: Color(0xFF2E7D32),
+                      color: Color.fromARGB(255, 125, 46, 125),
                     ),
                     const SizedBox(height: 15),
                     const Text(
@@ -194,7 +194,7 @@ class _EditAdminScreenState extends State<EditAdminScreen> {
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF2E7D32),
+                        color: Color.fromARGB(255, 125, 46, 125),
                       ),
                     ),
                     const SizedBox(height: 25),
@@ -260,7 +260,7 @@ class _EditAdminScreenState extends State<EditAdminScreen> {
                     ),
 
                     SwitchListTile(
-                      activeColor: const Color(0xFF2E7D32),
+                      activeColor: Color.fromARGB(255, 125, 46, 125),
                       title: const Text(
                         "Administrador Activo",
                         style: TextStyle(
@@ -283,7 +283,7 @@ class _EditAdminScreenState extends State<EditAdminScreen> {
                       child: ElevatedButton(
                         onPressed: guardarCambios,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2E7D32),
+                          backgroundColor: Color.fromARGB(255, 125, 46, 125),
                           shape: RoundedRectangleBorder(
                             borderRadius:
                                 BorderRadius.circular(15),
@@ -309,7 +309,7 @@ class _EditAdminScreenState extends State<EditAdminScreen> {
                       child: const Text(
                         "Cancelar",
                         style: TextStyle(
-                          color: Color(0xFF2E7D32),
+                          color: Color.fromARGB(255, 125, 46, 125),
                           fontWeight: FontWeight.bold,
                         ),
                       ),

@@ -149,7 +149,7 @@ class AdminScreen extends StatelessWidget {
         ),
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.white,
-          foregroundColor: Colors.green,
+          foregroundColor: Color.fromARGB(255, 125, 46, 125),
           elevation: 8,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),

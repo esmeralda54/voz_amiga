@@ -140,9 +140,9 @@ class _RadioScreenState extends State<RadioScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color.fromARGB(255, 217, 196, 3),
-              Color.fromARGB(255, 109, 155, 56),
-              Color(0xFF2E7D32),
+              Color.fromARGB(255, 191, 152, 201), // Amarillo vibrante
+              Color.fromARGB(255, 178, 70, 182), // Verde medio
+              Color.fromARGB(255, 110, 39, 112),
             ],
           ),
         ),
@@ -238,7 +238,7 @@ class _RadioScreenState extends State<RadioScreen> {
                   ),
 
                   const Text(
-                    "Radio Online Brasil",
+                    "Radio Online Bolivia",
                     textAlign: TextAlign.center,
 
                     style: TextStyle(
@@ -280,7 +280,7 @@ class _RadioScreenState extends State<RadioScreen> {
                   const SizedBox(height: 20),
 
                   const Text(
-                    "Educando y Comunicando",
+                    "Colaborando y Previniendo",
 
                     style: TextStyle(
                       fontSize: 18,
@@ -337,7 +337,7 @@ class _RadioScreenState extends State<RadioScreen> {
                             : Icons.play_arrow,
 
                         size: 60,
-                        color: Colors.green,
+                        color: Color.fromARGB(255, 125, 46, 125),
                       ),
                     ),
                   ),

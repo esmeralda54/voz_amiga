@@ -70,9 +70,9 @@ Future<void> iniciarSesion() async {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFFFF176),
-              Color(0xFF8BC34A),
-              Color(0xFF2E7D32),
+              Color.fromARGB(255, 191, 152, 201), // Amarillo vibrante
+              Color.fromARGB(255, 178, 70, 182), // Verde medio
+              Color.fromARGB(255, 110, 39, 112),
             ],
           ),
         ),
@@ -98,7 +98,7 @@ Future<void> iniciarSesion() async {
                     const Icon(
                       Icons.admin_panel_settings,
                       size: 90,
-                      color: Color(0xFF2E7D32),
+                      color: Color.fromARGB(255, 125, 46, 125),
                     ),
                     const SizedBox(height: 15),
                     const Text(
@@ -106,7 +106,7 @@ Future<void> iniciarSesion() async {
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF2E7D32),
+                        color: Color.fromARGB(255, 125, 46, 125),
                       ),
                     ),
                     const SizedBox(height: 30),
@@ -139,7 +139,7 @@ Future<void> iniciarSesion() async {
                       child: ElevatedButton(
                         onPressed: iniciarSesion,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2E7D32),
+                          backgroundColor: const Color.fromARGB(255, 125, 46, 125),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(15),
                           ),
@@ -162,7 +162,7 @@ Future<void> iniciarSesion() async {
                       child: const Text(
                         "Volver",
                         style: TextStyle(
-                          color: Color(0xFF2E7D32),
+                          color: Color.fromARGB(255, 125, 46, 125),
                         ),
                       ),
                     ),

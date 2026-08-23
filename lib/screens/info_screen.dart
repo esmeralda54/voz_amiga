@@ -12,7 +12,7 @@ class InfoScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text(""),
         centerTitle: true,
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: Color.fromARGB(255, 125, 46, 125),
       ),
 
       body: Container(
@@ -23,7 +23,7 @@ class InfoScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFF176), Color(0xFF8BC34A), Color(0xFF2E7D32)],
+            colors: [Color.fromARGB(255, 191, 152, 201), Color.fromARGB(255, 178, 70, 182), Color.fromARGB(255, 110, 39, 112)],
           ),
         ),
 
@@ -122,7 +122,7 @@ class InfoScreen extends StatelessWidget {
 
                         const Icon(
                           Icons.arrow_forward_ios,
-                          color: Colors.green,
+                          color: Color.fromARGB(255, 125, 46, 125),
                         ),
                       ],
                     ),
@@ -197,7 +197,7 @@ class InfoScreen extends StatelessWidget {
 
                         const Icon(
                           Icons.arrow_forward_ios,
-                          color: Colors.green,
+                          color: Color.fromARGB(255, 125, 46, 125),
                         ),
                       ],
                     ),

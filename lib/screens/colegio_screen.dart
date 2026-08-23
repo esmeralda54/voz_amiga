@@ -18,7 +18,7 @@ class ColegioScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Unidad Educativa Brasil"),
         centerTitle: true,
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: Color.fromARGB(255, 125, 46, 125),
       ),
 
       body: Container(
@@ -28,7 +28,7 @@ class ColegioScreen extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFF176), Color(0xFF8BC34A), Color(0xFF2E7D32)],
+            colors: [Color.fromARGB(255, 191, 152, 201), Color.fromARGB(255, 178, 70, 182), Color.fromARGB(255, 110, 39, 112)],
           ),
         ),
 
@@ -100,7 +100,7 @@ class ColegioScreen extends StatelessWidget {
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      foregroundColor: Colors.green,
+                      foregroundColor: Color.fromARGB(255, 125, 46, 125),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(18),
                       ),
@@ -136,7 +136,7 @@ class ColegioScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Colors.green,
+              color: Color.fromARGB(255, 125, 46, 125),
             ),
           ),
 

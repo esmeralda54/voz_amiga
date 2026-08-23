@@ -19,7 +19,7 @@ class RadioInfoScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Radio VIO-Bolvia "),
         centerTitle: true,
-        backgroundColor: const Color(0xFF2E7D32),
+        backgroundColor: Color.fromARGB(255, 125, 46, 125),
       ),
 
       body: Container(
@@ -106,7 +106,7 @@ class RadioInfoScreen extends StatelessWidget {
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      foregroundColor: Colors.green,
+                      foregroundColor: Color.fromARGB(255, 125, 46, 125),
                       shape: RoundedRectangleBorder(
                         borderRadius:
                             BorderRadius.circular(18),
@@ -148,7 +148,7 @@ class RadioInfoScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Colors.green,
+              color: Color.fromARGB(255, 125, 46, 125),
             ),
           ),
 
