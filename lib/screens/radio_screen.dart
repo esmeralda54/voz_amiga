@@ -271,7 +271,7 @@ class _RadioScreenState extends State<RadioScreen> {
 
                     child: ClipOval(
                       child: Image.asset(
-                        'assets/img/logo.png',
+                        'assets/img/logoo.jpg',
                         fit: BoxFit.cover,
                       ),
                     ),

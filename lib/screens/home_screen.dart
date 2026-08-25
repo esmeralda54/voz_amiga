@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'radio_screen.dart';
 import 'login_screen.dart';
-import 'registrar_contacto_screen.dart';
-//pantalla de inicio 
+import 'registro_screen.dart';
+import 'usuario_login_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    const morado = Color.fromARGB(255, 110, 39, 112);
+
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -19,37 +22,47 @@ class HomeScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color.fromARGB(255, 191, 152, 201), // Amarillo vibrante
-              Color.fromARGB(255, 178, 70, 182), // Verde medio
-              Color.fromARGB(255, 110, 39, 112), // Verde oscuro profundo
+              Color.fromARGB(255, 191, 152, 201),
+              Color.fromARGB(255, 178, 70, 182),
+              morado,
             ],
           ),
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 30.0, vertical: 10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 30,
+              vertical: 15,
+            ),
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                minHeight: MediaQuery.of(context).size.height -
-                    MediaQuery.of(context).padding.top -
-                    MediaQuery.of(context).padding.bottom -
-                    20,
+                minHeight: MediaQuery.of(context).size.height - 40,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // 1. Icono de Administración (Arriba a la derecha)
+                  // LOGIN ADMINISTRADOR
                   Align(
                     alignment: Alignment.topRight,
                     child: IconButton(
-                      icon: const Icon(Icons.account_circle, color: Colors.white, size: 38),
-                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const LoginScreen())),
+                      icon: const Icon(
+                        Icons.admin_panel_settings,
+                        color: Colors.white,
+                        size: 38,
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const LoginScreen(),
+                          ),
+                        );
+                      },
                     ),
                   ),
 
                   const SizedBox(height: 10),
 
-                  // 2. Títulos Principales
                   Text(
                     "TU VOZ AMIGA",
                     textAlign: TextAlign.center,
@@ -60,19 +73,22 @@ class HomeScreen extends StatelessWidget {
                       letterSpacing: 1.5,
                     ),
                   ),
+
                   const SizedBox(height: 10),
+
                   Text(
                     "Radio Online Bolivia",
                     textAlign: TextAlign.center,
                     style: GoogleFonts.poppins(
-                      fontSize: 30,
+                      fontSize: 28,
                       color: Colors.white,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
 
-                  // 3. LOGO
                   const SizedBox(height: 25),
+
+                  // LOGO
                   Container(
                     height: 240,
                     width: 240,
@@ -89,14 +105,14 @@ class HomeScreen extends StatelessWidget {
                     ),
                     child: ClipOval(
                       child: Image.asset(
-                        'assets/img/logo.png',
+                        'assets/img/logoo.jpg',
                         fit: BoxFit.cover,
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 25),
 
-                  // 4. Slogan
                   Text(
                     "“Colaborando y Previniendo”",
                     textAlign: TextAlign.center,
@@ -104,33 +120,39 @@ class HomeScreen extends StatelessWidget {
                       fontSize: 19,
                       color: Colors.white.withValues(alpha: 0.9),
                       fontStyle: FontStyle.italic,
-                      fontWeight: FontWeight.w400,
                     ),
                   ),
 
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 35),
 
-                  // 5. Botón de Ingreso
+                  // INGRESAR USUARIA
                   SizedBox(
                     width: double.infinity,
                     height: 60,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: const Color.fromARGB(255, 96, 46, 125),
-                        elevation: 10,
-                        shadowColor: Colors.black45,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                const UsuarioLoginScreen(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.login),
+                      label: const Text(
+                        "INGRESAR",
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RadioScreen())),
-                      child: Text(
-                        "INGRESAR AHORA",
-                        style: GoogleFonts.poppins(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.2,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: morado,
+                        elevation: 8,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
                         ),
                       ),
                     ),
@@ -138,33 +160,50 @@ class HomeScreen extends StatelessWidget {
 
                   const SizedBox(height: 15),
 
-                  // 5.1 Botón de Contactos Familiares
+                  // REGISTRARSE
                   SizedBox(
                     width: double.infinity,
                     height: 60,
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: const Color.fromARGB(255, 96, 46, 125),
-                        //foregroundColor: Colors.white,
-                        side: const BorderSide(color: Colors.white, width: 2),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const RegistroScreen(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.person_add),
+                      label: const Text(
+                        "REGISTRARSE",
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RegistrarContactoScreen())),
-                      child: Text(
-                        "CONTACTOS FAMILIARES",
-                        style: GoogleFonts.poppins(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.0,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(
+                          color: Colors.white,
+                          width: 2,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
                         ),
                       ),
                     ),
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 25),
+
+                  const Text(
+                    "Contenido informativo y de prevención",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                    ),
+                  ),
                 ],
               ),
             ),
